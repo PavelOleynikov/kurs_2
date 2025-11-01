@@ -5,8 +5,8 @@ class AbstractAPI(ABC):
     """Абстрактный класс для работы с API сайтов с вакансиями"""
 
     @abstractmethod
-    def connect_to_api(self) -> None:
-        """метод подключения к API"""
+    def _connect_to_api(self) -> None:
+        """приватный метод подключения к API"""
 
         pass
 
