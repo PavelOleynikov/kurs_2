@@ -1,5 +1,3 @@
-from pprint import pprint
-
 import requests
 
 from src.api.abstract_api import AbstractAPI
@@ -42,11 +40,3 @@ class HeadHunterAPI(AbstractAPI):
         except ValueError as e:
             print(f"Ошибка при обработке JSON: {e}")
             return []
-
-
-# if __name__ == "__main__":
-#
-#     hh1 = HeadHunterAPI()
-#     vac = hh1.get_vacancies("Python", 100)
-#
-#     pprint(vac)
