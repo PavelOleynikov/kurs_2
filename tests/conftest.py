@@ -1,5 +1,7 @@
 import pytest
 
+from src.vacancy import Vacancy
+
 
 @pytest.fixture
 def mock_vacancies_data():
@@ -18,6 +20,71 @@ def mock_vacancies_data():
                 "name": "Data Scientist",
                 "salary": {"from": 120000, "to": 180000, "currency": "RUR"},
                 "employer": {"name": "Data Corp"},
+                "snippet": {"requirement": "Python, ML", "responsibility": "Анализ данных"},
+            },
+        ]
+    }
+
+
+@pytest.fixture
+def vacancy_1():
+    """фикстура 1-й вакансии"""
+    return Vacancy(
+        "Python Developer",
+        "https://api.hh.ru/vacancies/127358012?host=hh.ru",
+        200000,
+        "Разработка и поддержка микросервисов на Python (FastAPI, Django)",
+    )
+
+
+@pytest.fixture
+def vacancy_2():
+    """фикстура 2-й вакансии"""
+    return Vacancy(
+        "Junior Python Backend Developer",
+        "https://api.hh.ru/vacancies/127349797?host=hh.ru",
+        100000,
+        "Поддерживать и дополнять функционал CRM",
+    )
+
+
+@pytest.fixture
+def vacancy_3():
+    """фикстура 3-й вакансии"""
+    return Vacancy(
+        "Младший разработчик",
+        "https://api.hh.ru/vacancies/127314362?host=hh.ru",
+        0,
+        "Проектирование программного кода согласно написанному ТЗ",
+    )
+
+
+@pytest.fixture
+def vacancy_4():
+    """фикстура 4-й вакансии"""
+    return Vacancy(
+        "разработчик junior",
+        "https://api.hh.ru/vacancies/127314253?host=hh.ru",
+        0,
+        "Проектирование программного кода согласно написанному ТЗ",
+    )
+
+
+@pytest.fixture
+def vacancies_data():
+    """Фикстура с тестовыми данными вакансий"""
+    return {
+        "items": [
+            {
+                "name": "Python Developer",
+                "url": "https://api.hh.ru/vacancies/127314362?host=hh.ru",
+                "salary": {"from": 100000, "to": 150000, "currency": "RUR"},
+                "snippet": {"requirement": "Python, Django", "responsibility": "Разработка"},
+            },
+            {
+                "name": "Data Scientist",
+                "url": "https://api.hh.ru/vacancies/127349797?host=hh.ru",
+                "salary": {"from": 120000, "to": 180000, "currency": "RUR"},
                 "snippet": {"requirement": "Python, ML", "responsibility": "Анализ данных"},
             },
         ]
