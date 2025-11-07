@@ -1,3 +1,5 @@
+from src import vacancy
+from src.jsonsaver import JSONSaver
 from src.vacancy import Vacancy
 from src.api.hh_api import HeadHunterAPI
 
@@ -6,8 +8,12 @@ from src.api.hh_api import HeadHunterAPI
 hh_api = HeadHunterAPI()
 
 # Получение вакансий с hh.ru в формате JSON
-hh_vacancies = hh_api.get_vacancies("Python", 20)
+hh_vacancies = hh_api.get_vacancies("Python", 5)
 
 # Преобразование набора данных из JSON в список объектов
 vacancies_list = Vacancy.cast_to_object_list(hh_vacancies)
-print(vacancies_list)
+
+# Сохранение информации о вакансиях в файл
+json_saver = JSONSaver()
+json_saver.add_vacancy_file(vacancy)
+json_saver.delete_vacancy_file(vacancy)

@@ -4,7 +4,7 @@ from config import PATH_TO_JSON
 
 
 class AbstractJSON(ABC):
-    """Абстрактный класс для работы с json-файлами"""
+    """Абстрактный класс для работы с файлами"""
 
     def __init__(self, filename=None):
         if filename is None:
@@ -13,18 +13,18 @@ class AbstractJSON(ABC):
 
     @abstractmethod
     def add_vacancy_file(self, vacancy):
-        """Добавление вакансий в json-файл"""
+        """Добавление вакансий в файл"""
 
         pass
 
     @abstractmethod
     def get_vacancy_file(self, **criteria):
-        """Получение вакансий из json-файла по критериям"""
+        """Получение вакансий из файла по критериям"""
 
         pass
 
     @abstractmethod
-    def delete_vacancy(self, vacancy_id):
-        """Удаление вакансии из json-файла"""
+    def delete_vacancy_file(self, vacancy_url):
+        """Удаление вакансии из файла"""
 
         pass
