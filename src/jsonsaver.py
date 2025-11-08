@@ -52,13 +52,13 @@ class JSONSaver(AbstractJSON):
         if isinstance(vacancy, Vacancy):
             vacancy_dict = vacancy.from_to_dict()
 
-            for vacancy in self.vacancies:
-                if vacancy.get("url") == vacancy_dict.get("url"):
+            for vac in self.vacancies:
+                if vac.get("url") == vacancy_dict.get("url"):
                     return "Дубликат вакансии не добавлен"
-                self.vacancies.append(vacancy_dict)
-                self._save_vacancies()
-                return vacancy_dict
-            return None
+            self.vacancies.append(vacancy_dict)
+            self._save_vacancies()
+            return vacancy_dict
+
         else:
             return "объект не является экземпляром класса Vacancy"
 

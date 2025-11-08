@@ -1,5 +1,9 @@
+import json
+from unittest.mock import patch, mock_open
+
 import pytest
 
+from src.jsonsaver import JSONSaver
 from src.vacancy import Vacancy
 
 
@@ -89,3 +93,12 @@ def vacancies_data():
             },
         ]
     }
+
+
+@pytest.fixture
+def json_saver():
+    """Фикстура для создания экземпляра JSONSaver."""
+
+    with patch("builtins.open", mock_open(read_data=json.dumps({"items": []}))):
+        saver = JSONSaver()
+        yield saver
