@@ -102,3 +102,14 @@ def json_saver():
     with patch("builtins.open", mock_open(read_data=json.dumps({"items": []}))):
         saver = JSONSaver()
         yield saver
+
+
+@pytest.fixture
+def vacancies():
+    return [
+        Vacancy("Junior Developer", "https://example.com/vacancy1", 50000, "разработка"),
+        Vacancy("Senior Developer", "https://example.com/vacancy2", 100000, "разработка"),
+        Vacancy("Middle Developer", "https://example.com/vacancy3", 75000, "разработка"),
+        Vacancy("Data Scientist", "https://example.com/vacancy4", 100000, "тестирование"),
+        Vacancy("DevOps Engineer", "https://example.com/vacancy5", 90000, "тестирование"),
+    ]
