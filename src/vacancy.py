@@ -43,7 +43,7 @@ class Vacancy:
         """метод валидации данных по зарплате"""
 
         if salary is None:
-            return "Зарплата не указана"
+            return 0
 
         if isinstance(salary, (int, float)):
             if salary <= 0:

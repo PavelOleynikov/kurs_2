@@ -44,7 +44,8 @@ class JSONSaver(AbstractJSON):
         """Сохраняет вакансии в файл."""
 
         with open(self.__filename, "w", encoding="utf-8") as file:
-            json.dump(self.vacancies, file, indent=4, ensure_ascii=False, sort_keys=True)
+            # форматирование с отступами (indent), поддержка кириллицы (ensure_ascii)
+            json.dump(self.vacancies, file, indent=4, ensure_ascii=False)
 
     def add_vacancy_file(self, vacancy: Any) -> None | dict | str:
         """Добавление вакансий в файл"""
@@ -55,8 +56,13 @@ class JSONSaver(AbstractJSON):
             for vac in self.vacancies:
                 if vac.get("url") == vacancy_dict.get("url"):
                     return "Дубликат вакансии не добавлен"
+
+            # добавляем вакансии в список
             self.vacancies.append(vacancy_dict)
+
+            # сохраняем вакансии в файл
             self._save_vacancies()
+
             return vacancy_dict
 
         else:
