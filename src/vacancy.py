@@ -10,7 +10,10 @@ class Vacancy:
         self.responsibility = responsibility  # описание вакансии
 
     def __str__(self) -> str:
-        return f"Название вакансии: {self.name}, Ссылка: {self.alternate_url}, Зарплата: {self.salary}, Описание: {self.responsibility}"
+        return (
+            f"Название вакансии: {self.name}, Ссылка: {self.alternate_url}, "
+            f"Зарплата: {self.salary}, Описание: {self.responsibility}"
+        )
 
     def __repr__(self) -> str:
         return self.__str__()

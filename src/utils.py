@@ -1,7 +1,7 @@
 from typing import Any
 
 
-def filter_vacancies(vacancies_list: Any, filter_words: Any) -> list:
+def filter_vacancies(vacancies_list: list, filter_words: str) -> list:
     """Функция для фильтрации вакансий по ключевым словам в описании"""
 
     if not filter_words:
@@ -20,7 +20,7 @@ def filter_vacancies(vacancies_list: Any, filter_words: Any) -> list:
     return filtered_vacancies
 
 
-def get_vacancies_by_salary(filtered_vacancies: Any, get_salary=None) -> list | None:
+def get_vacancies_by_salary(filtered_vacancies: list, get_salary: Any | None = None) -> list | None:
     """Функция получения вакансий по указанной зарплате"""
 
     if get_salary is None:

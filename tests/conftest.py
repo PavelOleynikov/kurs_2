@@ -1,5 +1,6 @@
 import json
-from unittest.mock import patch, mock_open
+from typing import Any, Generator
+from unittest.mock import mock_open, patch
 
 import pytest
 
@@ -8,7 +9,7 @@ from src.vacancy import Vacancy
 
 
 @pytest.fixture
-def mock_vacancies_data():
+def mock_vacancies_data() -> dict:
     """Фикстура с тестовыми данными вакансий"""
     return {
         "items": [
@@ -31,7 +32,7 @@ def mock_vacancies_data():
 
 
 @pytest.fixture
-def vacancy_1():
+def vacancy_1() -> Vacancy:
     """фикстура 1-й вакансии"""
     return Vacancy(
         "Python Developer",
@@ -42,7 +43,7 @@ def vacancy_1():
 
 
 @pytest.fixture
-def vacancy_2():
+def vacancy_2() -> Vacancy:
     """фикстура 2-й вакансии"""
     return Vacancy(
         "Junior Python Backend Developer",
@@ -53,7 +54,7 @@ def vacancy_2():
 
 
 @pytest.fixture
-def vacancy_3():
+def vacancy_3() -> Vacancy:
     """фикстура 3-й вакансии"""
     return Vacancy(
         "Младший разработчик",
@@ -64,7 +65,7 @@ def vacancy_3():
 
 
 @pytest.fixture
-def vacancy_4():
+def vacancy_4() -> Vacancy:
     """фикстура 4-й вакансии"""
     return Vacancy(
         "разработчик junior",
@@ -75,7 +76,7 @@ def vacancy_4():
 
 
 @pytest.fixture
-def vacancies_data():
+def vacancies_data() -> dict:
     """Фикстура с тестовыми данными вакансий"""
     return {
         "items": [
@@ -96,7 +97,7 @@ def vacancies_data():
 
 
 @pytest.fixture
-def json_saver():
+def json_saver() -> Generator[JSONSaver, Any, None]:
     """Фикстура для создания экземпляра JSONSaver."""
 
     with patch("builtins.open", mock_open(read_data=json.dumps({"items": []}))):
@@ -105,7 +106,7 @@ def json_saver():
 
 
 @pytest.fixture
-def vacancies():
+def vacancies() -> list[Vacancy]:
     return [
         Vacancy("Junior Developer", "https://example.com/vacancy1", 50000, "разработка"),
         Vacancy("Senior Developer", "https://example.com/vacancy2", 100000, "разработка"),

@@ -59,19 +59,19 @@ def test_none_salary(vacancy_3: Vacancy) -> None:
     assert vacancy_3.salary == "Зарплата не указана"
 
 
-def test_lt_salary(vacancy_2, vacancy_1) -> None:
+def test_lt_salary(vacancy_2: Vacancy, vacancy_1: Vacancy) -> None:
     """тест сравнения зарплаты(меньше)"""
 
     assert vacancy_2.salary < vacancy_1.salary
 
 
-def test_gt_salary(vacancy_1, vacancy_2) -> None:
+def test_gt_salary(vacancy_1: Vacancy, vacancy_2: Vacancy) -> None:
     """тест сравнения зарплаты(больше)"""
 
     assert vacancy_1.salary > vacancy_2.salary
 
 
-def test_eq_salary(vacancy_3, vacancy_4) -> None:
+def test_eq_salary(vacancy_3: Vacancy, vacancy_4: Vacancy) -> None:
     """тест сравнения зарплаты(равно)"""
 
     assert vacancy_3.salary == vacancy_4.salary

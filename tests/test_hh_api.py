@@ -1,9 +1,10 @@
-from unittest.mock import patch, Mock
+from unittest.mock import Mock, patch
+
 from src.api.hh_api import HeadHunterAPI
 
 
 @patch("src.api.hh_api.requests.get")
-def test_get_vacancies(mock_get, mock_vacancies_data):
+def test_get_vacancies(mock_get, mock_vacancies_data: dict) -> None:
     """тест корректности подключения и ответа на запрос получения вакансии"""
 
     mock_response = Mock()

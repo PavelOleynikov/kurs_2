@@ -1,13 +1,13 @@
 import pytest
 
-from src.utils import filter_vacancies, get_vacancies_by_salary, sort_vacancies, get_top_vacancies, print_vacancies
+from src.utils import filter_vacancies, get_top_vacancies, get_vacancies_by_salary, print_vacancies, sort_vacancies
 from src.vacancy import Vacancy
 
 
-def test_filter_vacancies(vacancies) -> None:
+def test_filter_vacancies(vacancies: list[Vacancy]) -> None:
     """Тест фильтрации вакансий по ключевым словам в описании"""
 
-    filtered = filter_vacancies(vacancies, ["разработка"])
+    filtered = filter_vacancies(vacancies, "разработка")
     assert len(filtered) == 3
     assert filtered == [
         Vacancy("Junior Developer", "https://example.com/vacancy1", 50000, "разработка"),
@@ -19,7 +19,7 @@ def test_filter_vacancies(vacancies) -> None:
     assert len(filtered) == len(vacancies)
 
 
-def test_get_vacancies_by_salary(vacancies) -> None:
+def test_get_vacancies_by_salary(vacancies: list[Vacancy]) -> None:
     """Тест получения вакансий по зарплате"""
 
     filtered = get_vacancies_by_salary(vacancies, 90000)
@@ -33,7 +33,7 @@ def test_get_vacancies_by_salary(vacancies) -> None:
     assert "Не удалось преобразовать значение зарплаты, оно должно быть числовым." in str(e.value)
 
 
-def test_sort_vacancies(vacancies) -> None:
+def test_sort_vacancies(vacancies: list[Vacancy]) -> None:
     """Тест сортировки вакансий по зарплате"""
 
     sorted_vacancies = sort_vacancies(vacancies)
@@ -46,7 +46,7 @@ def test_sort_vacancies(vacancies) -> None:
     ]
 
 
-def test_get_top_vacancies(vacancies) -> None:
+def test_get_top_vacancies(vacancies: list[Vacancy]) -> None:
     """Тест получения топ-вакансий"""
 
     filtered = get_top_vacancies(vacancies, 3)
@@ -58,17 +58,22 @@ def test_get_top_vacancies(vacancies) -> None:
     ]
 
 
-def test_print_vacancies(capsys, vacancies) -> None:
+def test_print_vacancies(capsys, vacancies: list[Vacancy]) -> None:
     """Тест вывода вакансий"""
 
     print_vacancies(vacancies)
     captured = capsys.readouterr().out
     expected = (
-        "1. Название вакансии: Junior Developer, Ссылка: https://example.com/vacancy1, Зарплата: 50000, Описание: разработка\n"
-        "2. Название вакансии: Senior Developer, Ссылка: https://example.com/vacancy2, Зарплата: 100000, Описание: разработка\n"
-        "3. Название вакансии: Middle Developer, Ссылка: https://example.com/vacancy3, Зарплата: 75000, Описание: разработка\n"
-        "4. Название вакансии: Data Scientist, Ссылка: https://example.com/vacancy4, Зарплата: 100000, Описание: тестирование\n"
-        "5. Название вакансии: DevOps Engineer, Ссылка: https://example.com/vacancy5, Зарплата: 90000, Описание: тестирование\n"
+        "1. Название вакансии: Junior Developer, Ссылка: https://example.com/vacancy1, "
+        "Зарплата: 50000, Описание: разработка\n"
+        "2. Название вакансии: Senior Developer, Ссылка: https://example.com/vacancy2,"
+        " Зарплата: 100000, Описание: разработка\n"
+        "3. Название вакансии: Middle Developer, Ссылка: https://example.com/vacancy3,"
+        " Зарплата: 75000, Описание: разработка\n"
+        "4. Название вакансии: Data Scientist, Ссылка: https://example.com/vacancy4,"
+        " Зарплата: 100000, Описание: тестирование\n"
+        "5. Название вакансии: DevOps Engineer, Ссылка: https://example.com/vacancy5,"
+        " Зарплата: 90000, Описание: тестирование\n"
     )
 
     assert captured == expected
