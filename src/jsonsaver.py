@@ -54,7 +54,7 @@ class JSONSaver(AbstractJSON):
             vacancy_dict = vacancy.from_to_dict()
 
             for vac in self.vacancies:
-                if vac.get("url") == vacancy_dict.get("url"):
+                if vac.get("alternate_url") == vacancy_dict.get("alternate_url"):
                     return "Дубликат вакансии не добавлен"
 
             # добавляем вакансии в список
@@ -80,14 +80,14 @@ class JSONSaver(AbstractJSON):
             return filtered_vacancies
         return self.vacancies
 
-    def delete_vacancy_file(self, vacancy_url: Any) -> str:
-        """Удаление вакансии из файла по url"""
+    def delete_vacancy_file(self, vacancy_alternate_url: Any) -> str:
+        """Удаление вакансии из файла по alternate_url"""
 
         count = len(self.vacancies)
-        self.vacancies = [vac for vac in self.vacancies if vac.get("url") != vacancy_url]
+        self.vacancies = [vac for vac in self.vacancies if vac.get("alternate_url") != vacancy_alternate_url]
         self._save_vacancies()
 
         if len(self.vacancies) < count:
             return "Вакансия успешно удалена."
         else:
-            return "Вакансия с указанным url не найдена."
+            return "Вакансия с указанным alternate_url не найдена."

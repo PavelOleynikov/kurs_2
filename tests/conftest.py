@@ -81,13 +81,13 @@ def vacancies_data():
         "items": [
             {
                 "name": "Python Developer",
-                "url": "https://api.hh.ru/vacancies/127314362?host=hh.ru",
+                "alternate_url": "https://api.hh.ru/vacancies/127314362?host=hh.ru",
                 "salary": {"from": 100000, "to": 150000, "currency": "RUR"},
                 "snippet": {"requirement": "Python, Django", "responsibility": "Разработка"},
             },
             {
                 "name": "Data Scientist",
-                "url": "https://api.hh.ru/vacancies/127349797?host=hh.ru",
+                "alternate_url": "https://api.hh.ru/vacancies/127349797?host=hh.ru",
                 "salary": {"from": 120000, "to": 180000, "currency": "RUR"},
                 "snippet": {"requirement": "Python, ML", "responsibility": "Анализ данных"},
             },

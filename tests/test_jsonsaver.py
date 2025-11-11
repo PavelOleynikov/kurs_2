@@ -38,7 +38,7 @@ def test_add_vacancy_file(json_saver, vacancy_1: Vacancy) -> None:
 
     assert result == {
         "name": "Python Developer",
-        "url": "https://api.hh.ru/vacancies/127358012?host=hh.ru",
+        "alternate_url": "https://api.hh.ru/vacancies/127358012?host=hh.ru",
         "salary": 200000.0,
         "responsibility": "Разработка и поддержка микросервисов на Python (FastAPI, Django)",
     }
@@ -57,9 +57,9 @@ def test_add_vacancy_existing(json_saver, vacancy_1: Vacancy) -> None:
 
 
 def test_delete_vacancy(json_saver: JSONSaver) -> None:
-    """Тест удаления вакансии из файла по url"""
+    """Тест удаления вакансии из файла по alternate_url"""
 
-    vacancy = {"name": "Младший разработчик", "url": "https://api.hh.ru/vacancies/127314362?host=hh.ru"}
+    vacancy = {"name": "Младший разработчик", "alternate_url": "https://api.hh.ru/vacancies/127314362?host=hh.ru"}
 
     with patch("builtins.open", mock_open(read_data=json.dumps([vacancy]))):
         json_saver._load_vacancies()

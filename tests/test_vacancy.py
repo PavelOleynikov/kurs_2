@@ -5,7 +5,7 @@ def test_init_vacancy(vacancy_1: Vacancy) -> None:
     """тест инициализации объекта класса Vacancy"""
 
     assert vacancy_1.name == "Python Developer"
-    assert vacancy_1.url == "https://api.hh.ru/vacancies/127358012?host=hh.ru"
+    assert vacancy_1.alternate_url == "https://api.hh.ru/vacancies/127358012?host=hh.ru"
     assert vacancy_1.salary == 200000
     assert vacancy_1.responsibility == "Разработка и поддержка микросервисов на Python (FastAPI, Django)"
 
@@ -26,7 +26,7 @@ def test_from_to_dict(vacancy_1: Vacancy) -> None:
 
     assert vacancy_1.from_to_dict() == {
         "name": "Python Developer",
-        "url": "https://api.hh.ru/vacancies/127358012?host=hh.ru",
+        "alternate_url": "https://api.hh.ru/vacancies/127358012?host=hh.ru",
         "salary": 200000,
         "responsibility": "Разработка и поддержка микросервисов на Python (FastAPI, Django)",
     }
@@ -42,13 +42,13 @@ def test_cast_to_object_list(vacancies_data: dict) -> None:
     assert len(vacancies) == 2
 
     assert vacancies[0].name == "Python Developer"
-    assert vacancies[0].url == "https://api.hh.ru/vacancies/127314362?host=hh.ru"
+    assert vacancies[0].alternate_url == "https://api.hh.ru/vacancies/127314362?host=hh.ru"
     assert vacancies[0].salary == 100000
     assert vacancies[0].responsibility == "Разработка"
 
     # Проверяем вторую вакансию
     assert vacancies[1].name == "Data Scientist"
-    assert vacancies[1].url == "https://api.hh.ru/vacancies/127349797?host=hh.ru"
+    assert vacancies[1].alternate_url == "https://api.hh.ru/vacancies/127349797?host=hh.ru"
     assert vacancies[1].salary == 120000
     assert vacancies[1].responsibility == "Анализ данных"
 

@@ -1,16 +1,16 @@
 class Vacancy:
     """Класс для работы с вакансиями"""
 
-    __slots__ = ("name", "url", "salary", "responsibility")
+    __slots__ = ("name", "alternate_url", "salary", "responsibility")
 
-    def __init__(self, name: str, url: str, salary: int | float | None, responsibility: str = None):
+    def __init__(self, name: str, alternate_url: str, salary: int | float | None, responsibility: str = None):
         self.name = name  # название вакансии
-        self.url = url  # ссылка на вакансию
+        self.alternate_url = alternate_url  # ссылка на вакансию
         self.salary = self._validate_salary(salary)  # зарплата
         self.responsibility = responsibility  # описание вакансии
 
     def __str__(self) -> str:
-        return f"Название вакансии: {self.name}, Ссылка: {self.url}, Зарплата: {self.salary}, Описание: {self.responsibility}"
+        return f"Название вакансии: {self.name}, Ссылка: {self.alternate_url}, Зарплата: {self.salary}, Описание: {self.responsibility}"
 
     def __repr__(self) -> str:
         return self.__str__()
@@ -19,7 +19,7 @@ class Vacancy:
         """Преобразование объекта класса Vacancy в словарь"""
         return {
             "name": self.name,
-            "url": self.url,
+            "alternate_url": self.alternate_url,
             "salary": self.salary,
             "responsibility": self.responsibility,
         }
@@ -31,10 +31,10 @@ class Vacancy:
         vacancies_list = []
         for item in hh_vacancies:
             name = item.get("name")
-            url = item.get("url")
+            alternate_url = item.get("alternate_url")
             salary = item.get("salary", {}).get("from")
             responsibility = item.get("snippet", {}).get("responsibility")
-            vacancy = cls(name, url, salary, responsibility)
+            vacancy = cls(name, alternate_url, salary, responsibility)
             vacancies_list.append(vacancy)
         return vacancies_list
 
