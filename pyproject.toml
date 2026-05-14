@@ -1,9 +1,9 @@
 [project]
-name = "kurs-2"
+name = "HH_search_vacancies"
 version = "0.1.0"
 description = ""
 authors = [
-    {name = "Pavel Oleynikov",email = "Pavlushka19805@gmail.com"}
+    { name = "Pavel Oleynikov", email = "Pavlushka19805@gmail.com" }
 ]
 readme = "README.md"
 requires-python = ">=3.13"
